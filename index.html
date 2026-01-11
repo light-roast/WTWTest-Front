@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Personas y Usuarios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Gestión de Personas</h1>
+        </header>
+
+        <!-- Sección 1: Tabla de Personas -->
+        <section id="personas-list-section">
+            <h2>Personas Registradas</h2>
+            <div id="loading" style="display: none;">Cargando...</div>
+            <table id="personas-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Identificación Completa</th>
+                        <th>Email</th>
+                        <th>Fecha de Creación</th>
+                    </tr>
+                </thead>
+                <tbody id="personas-tbody">
+                    <!-- Datos se cargan dinámicamente -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sección 2: Formulario de Personas -->
+        <section id="personas-form-section">
+            <h2>Agregar Nueva Persona</h2>
+            <form id="persona-form">
+                <label for="firstName">Nombres:</label>
+                <input type="text" id="firstName" name="firstName" required maxlength="100">
+
+                <label for="lastName">Apellidos:</label>
+                <input type="text" id="lastName" name="lastName" required maxlength="100">
+
+                <label for="identificationNumber">Número de Identificación:</label>
+                <input type="text" id="identificationNumber" name="identificationNumber" required maxlength="50">
+
+                <label for="identificationType">Tipo de Identificación:</label>
+                <select id="identificationType" name="identificationType" required>
+                    <option value="">Seleccione...</option>
+                    <option value="CC">CC</option>
+                    <option value="TI">TI</option>
+                    <option value="CE">CE</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                </select>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required maxlength="100">
+
+                <button type="submit">Agregar Persona</button>
+            </form>
+            <div id="persona-message" class="message"></div>
+        </section>
+
+        <!-- Sección 3: Formulario de Validación de Usuario -->
+        <section id="usuario-validation-section">
+            <h2>Validar Usuario</h2>
+            <form id="usuario-form">
+                <label for="username">Usuario:</label>
+                <input type="text" id="username" name="username" required maxlength="50">
+
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required maxlength="255">
+
+                <button type="submit">Validar Usuario</button>
+            </form>
+            <div id="usuario-message" class="message"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
