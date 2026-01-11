@@ -1,8 +1,10 @@
-# Sistema de Gestión de Personas y Usuarios
-
 Web application built with **vanilla JavaScript, HTML, and CSS** (no frameworks) to consume a .NET 10 REST API for managing Personas and Usuarios.
 
-## 📋 Table of Contents
+## � Project Origin
+
+This repository was built based on the specifications provided in [UI_VANILLA_JS_PROMPT.md](UI_VANILLA_JS_PROMPT.md) and then complemented with functional fixes to ensure full compatibility with the backend API and improve user experience.
+
+## �📋 Table of Contents
 
 - [Features](#-features)
 - [Prerequisites](#-prerequisites)
