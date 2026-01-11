@@ -46,15 +46,15 @@ Before running this application, ensure you have:
    - JavaScript enabled
    - Support for ES6+ features
 
-2. **.NET 10 API** running on `http://localhost:5000`
+2. **.NET 10 API** running on `http://localhost:5241`
    - The API must be running and accessible
-   - CORS must be configured to allow requests from any origin
 
 3. **Local Web Server** (optional but recommended)
    - Live Server (VS Code extension)
    - Python HTTP server
    - Node.js http-server
    - Any other local web server
+   - Or just open the index.html file in your browser, it works almost all the times.
 
 ## 📁 Project Structure
 
@@ -174,7 +174,7 @@ http://localhost:5000/api
 
 | Method | Endpoint | Description | Request Body |
 |--------|----------|-------------|--------------|
-| `GET` | `/personas/creadas` | Get all personas (stored procedure) | N/A |
+| `GET` | `/personas/creadas` | Get all personas (stored procedure in Back end) | N/A |
 | `POST` | `/personas` | Create new persona | `{ firstName, lastName, identificationNumber, identificationType, email }` |
 | `POST` | `/usuarios/login` | Validate user credentials | `{ username, password }` |
 
@@ -257,6 +257,9 @@ Use these credentials to test the usuario validation feature:
 
 - **Username**: `admin`
 - **Password**: `admin123`
+or
+- **Username**: `doublevpartners`
+- **Password**: `doublev123`
 
 ### Default Persona in Database
 The database should have at least one persona for testing:
