@@ -56,11 +56,11 @@ function displayPersonas(personas) {
     personas.forEach(persona => {
         const row = document.createElement('tr');
         row.innerHTML = `
-            <td>${persona.id}</td>
-            <td>${persona.fullName}</td>
-            <td>${persona.fullIdentificationNumber}</td>
-            <td>${persona.email}</td>
-            <td>${formatDate(persona.createdDate)}</td>
+            <td data-label="ID">${persona.id}</td>
+            <td data-label="Nombre Completo">${persona.fullName}</td>
+            <td data-label="Identificación">${persona.fullIdentificationNumber}</td>
+            <td data-label="Email">${persona.email}</td>
+            <td data-label="Fecha de Creación">${formatDate(persona.createdDate)}</td>
         `;
         personasTableBody.appendChild(row);
     });
