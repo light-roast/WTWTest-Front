@@ -99,7 +99,39 @@ function showLoading(show) {
  * @param {string} message - Error message to display
  */
 function showError(message) {
-    alert(message); // Will be replaced with toast notification in later commit
+    showToast(message, 'error');
+}
+
+/**
+ * Show toast notification
+ * @param {string} message - Message to display
+ * @param {string} type - Type of notification ('success' or 'error')
+ */
+function showToast(message, type = 'success') {
+    const toastContainer = document.getElementById('toast-container');
+    
+    // Create toast element
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    
+    // Add icon based on type
+    const icon = type === 'success' ? '✅' : '❌';
+    
+    toast.innerHTML = `
+        <span class="toast-icon">${icon}</span>
+        <span class="toast-message">${message}</span>
+    `;
+    
+    // Add toast to container
+    toastContainer.appendChild(toast);
+    
+    // Remove toast after 5 seconds
+    setTimeout(() => {
+        toast.style.animation = 'toastSlideOut 0.3s ease';
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 5000);
 }
 
 /**
@@ -211,11 +243,15 @@ function validatePersonaForm(formData) {
  * @param {string} type - Message type ('success' or 'error')
  */
 function showMessage(element, message, type) {
+    // Show inline message
     element.textContent = message;
     element.className = `message ${type}`;
     element.style.display = 'block';
     
-    // Hide message after 5 seconds
+    // Also show toast notification for better visibility
+    showToast(message, type);
+    
+    // Hide inline message after 5 seconds
     setTimeout(() => {
         element.style.display = 'none';
     }, 5000);

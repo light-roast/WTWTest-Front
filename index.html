@@ -15,7 +15,10 @@
         <!-- Sección 1: Tabla de Personas -->
         <section id="personas-list-section">
             <h2>Personas Registradas</h2>
-            <div id="loading" style="display: none;">Cargando...</div>
+            <div id="loading" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Cargando...</p>
+            </div>
             <table id="personas-table">
                 <thead>
                     <tr>
@@ -77,6 +80,9 @@
             <div id="usuario-message" class="message"></div>
         </section>
     </div>
+
+    <!-- Toast notification container -->
+    <div id="toast-container"></div>
 
     <script src="app.js"></script>
 </body>
