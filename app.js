@@ -19,7 +19,7 @@ async function loadPersonas() {
         showLoading(true);
         
         // Fetch personas from stored procedure endpoint
-        const response = await fetch(`${API_BASE_URL}/personas/creadas`);
+        const response = await fetch(`${API_BASE_URL}/personas/created`);
         
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
