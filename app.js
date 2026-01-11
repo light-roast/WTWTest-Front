@@ -4,6 +4,8 @@ const API_BASE_URL = 'http://localhost:5000/api';
 // DOM Elements
 const personasTableBody = document.getElementById('personas-tbody');
 const loadingIndicator = document.getElementById('loading');
+const personaForm = document.getElementById('persona-form');
+const personaMessage = document.getElementById('persona-message');
 
 /**
  * Load personas from the stored procedure endpoint
@@ -98,8 +100,130 @@ function showError(message) {
     alert(message); // Will be replaced with toast notification in later commit
 }
 
+/**
+ * Handle persona form submission
+ * @param {Event} event - Form submit event
+ */
+async function handlePersonaFormSubmit(event) {
+    event.preventDefault();
+    
+    // Get form data
+    const formData = {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        identificationNumber: document.getElementById('identificationNumber').value.trim(),
+        identificationType: document.getElementById('identificationType').value,
+        email: document.getElementById('email').value.trim()
+    };
+    
+    // Validate form data
+    if (!validatePersonaForm(formData)) {
+        return;
+    }
+    
+    try {
+        // Disable submit button
+        const submitButton = personaForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = 'Agregando...';
+        
+        // Send POST request
+        const response = await fetch(`${API_BASE_URL}/personas`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+        
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({ message: 'Error desconocido' }));
+            throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+        }
+        
+        const newPersona = await response.json();
+        
+        // Show success message
+        showMessage(personaMessage, '✅ Persona agregada exitosamente', 'success');
+        
+        // Clear form
+        personaForm.reset();
+        
+        // Reload personas table
+        await loadPersonas();
+        
+    } catch (error) {
+        console.error('Error creating persona:', error);
+        showMessage(personaMessage, `❌ Error al agregar persona: ${error.message}`, 'error');
+    } finally {
+        // Re-enable submit button
+        const submitButton = personaForm.querySelector('button[type="submit"]');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Agregar Persona';
+    }
+}
+
+/**
+ * Validate persona form data
+ * @param {Object} formData - Form data object
+ * @returns {boolean} True if valid, false otherwise
+ */
+function validatePersonaForm(formData) {
+    // Check all required fields
+    if (!formData.firstName || !formData.lastName || !formData.identificationNumber || 
+        !formData.identificationType || !formData.email) {
+        showMessage(personaMessage, '❌ Todos los campos son obligatorios', 'error');
+        return false;
+    }
+    
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+        showMessage(personaMessage, '❌ El formato del email no es válido', 'error');
+        return false;
+    }
+    
+    // Validate lengths
+    if (formData.firstName.length > 100) {
+        showMessage(personaMessage, '❌ El nombre no puede exceder 100 caracteres', 'error');
+        return false;
+    }
+    
+    if (formData.lastName.length > 100) {
+        showMessage(personaMessage, '❌ El apellido no puede exceder 100 caracteres', 'error');
+        return false;
+    }
+    
+    if (formData.identificationNumber.length > 50) {
+        showMessage(personaMessage, '❌ El número de identificación no puede exceder 50 caracteres', 'error');
+        return false;
+    }
+    
+    return true;
+}
+
+/**
+ * Show message to user
+ * @param {HTMLElement} element - Element to show message in
+ * @param {string} message - Message to display
+ * @param {string} type - Message type ('success' or 'error')
+ */
+function showMessage(element, message, type) {
+    element.textContent = message;
+    element.className = `message ${type}`;
+    element.style.display = 'block';
+    
+    // Hide message after 5 seconds
+    setTimeout(() => {
+        element.style.display = 'none';
+    }, 5000);
+}
+
 // Initialize application when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     // Load personas automatically on page load
     loadPersonas();
+    
+    // Setup form event listeners
+    personaForm.addEventListener('submit', handlePersonaFormSubmit);
 });
