@@ -6,6 +6,8 @@ const personasTableBody = document.getElementById('personas-tbody');
 const loadingIndicator = document.getElementById('loading');
 const personaForm = document.getElementById('persona-form');
 const personaMessage = document.getElementById('persona-message');
+const usuarioForm = document.getElementById('usuario-form');
+const usuarioMessage = document.getElementById('usuario-message');
 
 /**
  * Load personas from the stored procedure endpoint
@@ -219,6 +221,68 @@ function showMessage(element, message, type) {
     }, 5000);
 }
 
+/**
+ * Handle usuario validation form submission
+ * @param {Event} event - Form submit event
+ */
+async function handleUsuarioFormSubmit(event) {
+    event.preventDefault();
+    
+    // Get form data
+    const formData = {
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value
+    };
+    
+    // Validate form data
+    if (!formData.username || !formData.password) {
+        showMessage(usuarioMessage, '❌ Usuario y contraseña son obligatorios', 'error');
+        return;
+    }
+    
+    try {
+        // Disable submit button
+        const submitButton = usuarioForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = 'Validando...';
+        
+        // Send POST request to login endpoint
+        const response = await fetch(`${API_BASE_URL}/usuarios/login`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+        
+        if (response.ok) {
+            // Success - credentials are correct
+            const userData = await response.json();
+            showMessage(usuarioMessage, '✅ Usuario debidamente registrado y contraseña correcta', 'success');
+            
+            // Clear form
+            usuarioForm.reset();
+            
+        } else if (response.status === 401) {
+            // Unauthorized - incorrect credentials
+            showMessage(usuarioMessage, '❌ Usuario o contraseña incorrectos', 'error');
+            
+        } else {
+            // Other error
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+    } catch (error) {
+        console.error('Error validating usuario:', error);
+        showMessage(usuarioMessage, '❌ Error al validar usuario. Verifique que la API esté funcionando.', 'error');
+    } finally {
+        // Re-enable submit button
+        const submitButton = usuarioForm.querySelector('button[type="submit"]');
+        submitButton.disabled = false;
+        submitButton.textContent = 'Validar Usuario';
+    }
+}
+
 // Initialize application when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     // Load personas automatically on page load
@@ -226,4 +290,5 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Setup form event listeners
     personaForm.addEventListener('submit', handlePersonaFormSubmit);
+    usuarioForm.addEventListener('submit', handleUsuarioFormSubmit);
 });
